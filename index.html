@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SVG Pattern Generator</title>
+  <link rel="stylesheet" href="src/styles/controls.css">
+  <link rel="stylesheet" href="src/styles/canvas.css">
+  <link rel="stylesheet" href="src/styles/bitmap.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="controls-panel" class="controls-panel">
+      <div class="controls-header">
+        <h1>SVG Pattern Generator</h1>
+        <button id="collapse-btn" class="collapse-btn" title="Hide Controls">&laquo;</button>
+      </div>
+      <div class="controls-body" id="controls-body">
+        <!-- Pattern Selector -->
+        <section class="control-section" id="pattern-section">
+          <button class="section-header" data-section="pattern">
+            <span>Pattern Type</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="section-content" id="pattern-content"></div>
+        </section>
+
+        <!-- Rendering Controls -->
+        <section class="control-section" id="rendering-section">
+          <button class="section-header" data-section="rendering">
+            <span>Rendering</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="section-content" id="rendering-content"></div>
+        </section>
+
+        <!-- Pattern-Specific Controls -->
+        <section class="control-section" id="params-section">
+          <button class="section-header" data-section="params">
+            <span>Pattern Settings</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="section-content" id="params-content"></div>
+        </section>
+
+        <!-- Coloring Mode -->
+        <section class="control-section" id="coloring-section">
+          <button class="section-header" data-section="coloring">
+            <span>Coloring</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="section-content" id="coloring-content"></div>
+        </section>
+
+        <!-- Canvas Settings -->
+        <section class="control-section" id="canvas-section">
+          <button class="section-header" data-section="canvas">
+            <span>Canvas</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="section-content" id="canvas-content"></div>
+        </section>
+
+        <!-- Scaling Settings -->
+        <section class="control-section" id="scaling-section">
+          <button class="section-header" data-section="scaling">
+            <span>Scaling</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="section-content" id="scaling-content"></div>
+        </section>
+
+        <!-- Export Controls -->
+        <section class="control-section" id="export-section">
+          <button class="section-header" data-section="export">
+            <span>Export & File</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="section-content" id="export-content"></div>
+        </section>
+      </div>
+    </aside>
+
+    <button id="show-controls-btn" class="show-controls-btn" style="display:none;" title="Show Controls">&#9776;</button>
+
+    <main id="canvas-area" class="canvas-area">
+      <div class="viewport-toolbar" id="viewport-toolbar">
+        <button id="fit-btn" title="Fit to Screen">Fit</button>
+        <button id="zoom-in-btn" title="Zoom In">+</button>
+        <button id="zoom-out-btn" title="Zoom Out">&minus;</button>
+        <span id="zoom-level" class="zoom-level">100%</span>
+        <button id="reset-view-btn" title="Reset View">Reset</button>
+      </div>
+      <div class="svg-container" id="svg-container">
+        <svg id="main-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+          <rect id="svg-bg" x="0" y="0" width="1000" height="1000" fill="#ffffff" />
+          <g id="bitmap-layer"></g>
+          <g id="pattern-layer"></g>
+        </svg>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
